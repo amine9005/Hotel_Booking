@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import Footer1Organism from "@/components/ui/footers/Footer1.organism";
 import Head from "next/head";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -28,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 	return (
 		<TanStackProvider>
 			<Navbar2Organism />
+
 			<Head>
 				<link rel="icon" href="/icon.svg" />
 			</Head>

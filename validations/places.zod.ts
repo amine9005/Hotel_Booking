@@ -7,40 +7,41 @@ import {
 import { UseFormReturn } from "react-hook-form";
 import { z } from "zod";
 
-export const placeNameValidation = z
-	.string()
-	.min(3, { message: "Please Enter A Location" });
+export const placeNameValidation = z.string().min(3, { message: "" });
 
 export const placeTypeValidation = z.enum(propertyType, {
-	message: "Please Select A Property Type",
+	message: "",
 });
 
-export const lowPriceValidation = z
-	.number({
-		message: "Please Enter A Valid Number",
-	})
-	.min(0)
-	.nullish();
+export const lowPriceValidation = z.coerce
+	.number<number>({ message: "" })
+	.int()
+	.min(0, { message: "" })
+	.optional();
 
-export const highPriceValidation = z.number().min(0).nullish();
+export const highPriceValidation = z.coerce
+	.number<number>({ message: "" })
+	.int()
+	.min(0, { message: "" })
+	.optional();
 
 export const bedNumberValidation = z
 	.enum(bedNumberOptions, {
-		message: "Please Enter A Valid Number",
+		message: "",
 	})
-	.nullish();
+	.optional();
 
 export const bathsNumberValidation = z
 	.enum(bathsNumberOptions, {
-		message: "Please Select Number Of Baths",
+		message: "",
 	})
-	.nullish();
+	.optional();
 
 export const furnishingValidation = z
 	.enum(furnishingOptions, {
-		message: "Please Select Furnishing",
+		message: "",
 	})
-	.nullish();
+	.optional();
 
 export const findPlaceSchema = z
 	.object({
@@ -56,7 +57,7 @@ export const findPlaceSchema = z
 		if (lowPrice && highPrice && highPrice <= lowPrice) {
 			ctx.addIssue({
 				code: "custom",
-				message: "Low Price cannot be greater than or equal to High Price",
+				message: "",
 				path: ["lowPrice"],
 			});
 		}

@@ -12,8 +12,13 @@ interface Item {
 	type?: string;
 	placeholder?: string;
 	autoComplete: string;
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	value?: any;
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	setValue?: (value: any) => void;
 }
 interface Props {
+	showErrorMessage?: boolean;
 	item: Item;
 	field: FieldValues;
 	fieldState: {
@@ -59,7 +64,12 @@ export const InputFieldNoLabel = ({ item, field, fieldState }: Props) => {
 	);
 };
 
-export const InputFieldLeftLabel = ({ item, field, fieldState }: Props) => {
+export const InputFieldLeftLabel = ({
+	item,
+	field,
+	fieldState,
+	showErrorMessage = true,
+}: Props) => {
 	return (
 		<Field
 			className="grid grid-cols-5 w-full items-center justify-center gap-2"
@@ -76,7 +86,10 @@ export const InputFieldLeftLabel = ({ item, field, fieldState }: Props) => {
 				placeholder={item.placeholder}
 				autoComplete={item.autoComplete}
 			/>
-			{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+
+			{showErrorMessage && fieldState.invalid && (
+				<FieldError errors={[fieldState.error]} />
+			)}
 		</Field>
 	);
 };

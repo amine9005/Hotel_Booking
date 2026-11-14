@@ -1,7 +1,4 @@
-import {
-	InputFieldLeftLabel,
-	InputFieldNoLabel,
-} from "@/components/ui/molecules/input-field/InputField.molecule";
+import { InputFieldLeftLabel } from "@/components/ui/molecules/input-field/InputField.molecule";
 import { FieldGroup } from "@/components/ui/atoms/field/field";
 import { Controller } from "react-hook-form";
 import { SyntheticEvent } from "react";
@@ -10,7 +7,9 @@ import { MapPin } from "lucide-react";
 import LoadingSubmitButtonMolecule from "@/components/ui/molecules/loading-submit-button/loadingSubmitButton.molecule";
 import { SelectFieldNoLabel } from "@/components/ui/atoms/select-field/SelectField.molecule";
 import { propertyType } from "@/types/property.types";
-import AdvancedFiltersDialog from "../../../actions/dialog/AdvancedFilters.dialog";
+import AdvancedFiltersDialog from "@/components/actions/dialog/AdvancedFilters.dialog";
+import { GooglePlacesAutocompleteField } from "../../molecules/input-field/GooglePlacesAutoCompleteField";
+
 interface Props {
 	form: FindPlaceFormType;
 	handle_submit: (formEvent: SyntheticEvent) => void;
@@ -57,6 +56,7 @@ const AdvancedFindPropertyOrganism = ({
 		placeholder: "Select Property Type",
 		form: form,
 	};
+
 	return (
 		<form className="w-full" id={formName} onSubmit={handle_submit}>
 			<FieldGroup className="w-full space-y-4">
@@ -68,7 +68,10 @@ const AdvancedFindPropertyOrganism = ({
 						name="placeName"
 						control={form?.control}
 						render={({ field, fieldState }) => (
-							<InputFieldNoLabel
+							<GooglePlacesAutocompleteField
+								onPlaceSelectFn={(e) => {
+									console.log(e.placeId);
+								}}
 								field={field}
 								fieldState={fieldState}
 								item={placeNameInputValues}
@@ -106,6 +109,7 @@ const AdvancedFindPropertyOrganism = ({
 							<InputFieldLeftLabel
 								field={field}
 								fieldState={fieldState}
+								showErrorMessage={false}
 								item={lowPriceInputValues}
 							/>
 						)}
@@ -118,6 +122,7 @@ const AdvancedFindPropertyOrganism = ({
 							<InputFieldLeftLabel
 								field={field}
 								fieldState={fieldState}
+								showErrorMessage={false}
 								item={highPriceInputValues}
 							/>
 						)}

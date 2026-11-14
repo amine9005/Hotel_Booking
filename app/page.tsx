@@ -1,3 +1,4 @@
+"use client";
 import Categories from "@/components/actions/catagories";
 import { FeaturedPropertiesOrganism } from "@/components/ui/organisms/Featured/Featured.organism";
 import TwoSectionsHero from "@/components/ui/organisms/Heros/Hero-1/TwoSections.hero";
