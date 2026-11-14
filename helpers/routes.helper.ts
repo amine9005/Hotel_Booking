@@ -16,7 +16,7 @@ export const apiPaths = {
 
 	IMAGES_ROUTES: {
 		POST: {
-			UNSPLASH: "/api/trip-planner/unsplash-photos",
+			UNSPLASH: "/api/images/unsplash-photos",
 		},
 	},
 

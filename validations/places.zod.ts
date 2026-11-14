@@ -9,6 +9,10 @@ import { z } from "zod";
 
 export const placeNameValidation = z.string().min(3, { message: "" });
 
+export const placeLngValidation = z.number().min(0, { message: "" });
+export const placeLatValidation = z.number().min(0, { message: "" });
+export const placeAddressValidation = z.string().min(3, { message: "" });
+
 export const placeTypeValidation = z.enum(propertyType, {
 	message: "",
 });
@@ -49,6 +53,9 @@ export const findPlaceSchema = z
 		placeType: placeTypeValidation,
 		lowPrice: lowPriceValidation,
 		highPrice: highPriceValidation,
+		lng: placeLngValidation,
+		lat: placeLatValidation,
+		placeAddress: placeAddressValidation,
 		bedNumber: bedNumberValidation,
 		bathNumber: bathsNumberValidation,
 		furnishing: furnishingValidation,

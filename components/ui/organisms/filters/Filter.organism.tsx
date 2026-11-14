@@ -8,7 +8,7 @@ import LoadingSubmitButtonMolecule from "@/components/ui/molecules/loading-submi
 import { SelectFieldNoLabel } from "@/components/ui/atoms/select-field/SelectField.molecule";
 import { propertyType } from "@/types/property.types";
 import AdvancedFiltersDialog from "@/components/actions/dialog/AdvancedFilters.dialog";
-import { GooglePlacesAutocompleteField } from "../../molecules/input-field/GooglePlacesAutoCompleteField";
+import { GooglePlacesAutocompleteField } from "@/components/ui/molecules/input-field/GooglePlacesAutoCompleteField";
 
 interface Props {
 	form: FindPlaceFormType;
@@ -70,7 +70,9 @@ const AdvancedFindPropertyOrganism = ({
 						render={({ field, fieldState }) => (
 							<GooglePlacesAutocompleteField
 								onPlaceSelectFn={(e) => {
-									console.log(e.placeId);
+									form.setValue("placeAddress", e.address);
+									form.setValue("lng", e.lng!);
+									form.setValue("lat", e.lat!);
 								}}
 								field={field}
 								fieldState={fieldState}

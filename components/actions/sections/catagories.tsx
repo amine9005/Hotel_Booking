@@ -1,10 +1,10 @@
 "use client";
 import type { Variants } from "motion";
 import { motion } from "motion/react";
-import { H2 } from "../ui/atoms/heading/heading2";
-import { P } from "../ui/atoms/text/Text";
+import { H2 } from "@/components/ui/atoms/heading/heading2";
+import { P } from "@/components/ui/atoms/text/Text";
 import { APP_FEATURES } from "@/constants/data";
-import CategoryCard from "../ui/organisms/cards/CategoryCard";
+import CategoryCard from "@/components/ui/organisms/cards/CategoryCard";
 
 const Categories = () => {
 	const container_variant: Variants = {
@@ -48,7 +48,7 @@ const Categories = () => {
 	};
 
 	return (
-		<div className="container my-8 lg:my-15">
+		<div className="flex justify-center items-center my-8 lg:my-15">
 			<motion.div
 				variants={popup_variant}
 				initial="hidden"
