@@ -1,8 +1,7 @@
 "use client";
 import type { Variants } from "motion";
 import { motion } from "motion/react";
-import CategoryCard from "../../ui/organisms/cards/CategoryCard";
-import PropertyInfoCard from "../organisms/cards/PropertyInfo.card";
+import PropertyInfoCard from "@/components/ui/organisms/cards/PropertyInfo.card";
 
 interface Props {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -36,13 +35,13 @@ const SpringIntoPlace = ({ data }: Props) => {
 	};
 
 	return (
-		<div className="container my-8 lg:my-15">
+		<div className="container">
 			<motion.div
 				variants={container_variant}
 				initial="hidden"
 				whileInView="visible"
 				viewport={{ amount: 0.2 }}
-				className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-8 mt-20 px-4 md:px-12 lg:px-16"
+				className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-8 px-4 md:px-12 lg:px-16"
 			>
 				{data.map((feature) => (
 					<motion.div key={feature.id} variants={card_variant}>

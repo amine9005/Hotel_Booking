@@ -15,16 +15,16 @@ const CategoryCard = ({ feature }: { feature: (typeof APP_FEATURES)[0] }) => {
 		setPosition({ x: e.clientX - bounds.left, y: e.clientY - bounds.top });
 	};
 	return (
-		<Link href={feature.href}>
+		<Link href={feature.href} className="w-full">
 			<div
 				ref={divRef}
 				onMouseMove={handleMouseMove}
 				onMouseEnter={() => setVisible(true)}
 				onMouseLeave={() => setVisible(false)}
-				className="relative group transition-transform duration-300 hover:-translate-y-2 rounded-xl p-px backdrop-blur-lg text-white overflow-hidden shadow-2xl cursor-pointer"
+				className="relative group transition-transform duration-300 hover:-translate-y-2 rounded-xl p-px backdrop-blur-lg text-white overflow-hidden shadow-2xl cursor-pointer w-full"
 			>
 				<div
-					className={`pointer-events-none blur-3xl rounded-full bg-linear-to-r ${
+					className={`pointer-events-none blur-3xl w-full rounded-full bg-linear-to-r ${
 						feature.bg_from
 					} ${feature.bg_via} ${
 						feature.bg_to
@@ -35,7 +35,7 @@ const CategoryCard = ({ feature }: { feature: (typeof APP_FEATURES)[0] }) => {
 				/>
 
 				<div
-					className={`flex flex-col min-w-full h-80 max-h-80 bg-secondary text-center items-center justify-center rounded-xl p-6 border-2 ${feature.border_color} gap-6 max-w-sm`}
+					className={`flex flex-col min-w-full h-60 md:h-80 max-h-80 bg-secondary text-center items-center justify-center rounded-xl p-6 border-2 ${feature.border_color} gap-6 md:max-w-sm w-60`}
 				>
 					<div
 						className={`p-6 aspect-square transition duration-500 rounded-full ${feature.icon_color}`}

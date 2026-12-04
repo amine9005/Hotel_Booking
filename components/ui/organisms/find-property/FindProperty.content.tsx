@@ -41,7 +41,7 @@ const FindPropertyOrganism = ({
 			<FieldGroup className="grid grid-cols-2 md:grid-cols-5  gap-8 md:gap-8">
 				<div className="flex col-span-2 w-full justify-center items-center">
 					<div className="flex p-2 justify-center items-center">
-						<MapPin className="size-10 text-primary" />
+						<MapPin className="size-7 md:size-10 text-primary" />
 					</div>
 					<Controller
 						name="placeName"
@@ -57,7 +57,7 @@ const FindPropertyOrganism = ({
 				</div>
 				<div className="flex col-span-2 w-full justify-center items-center">
 					<div className="flex p-2 justify-center items-center">
-						<HouseIcon className="size-10 text-primary" />
+						<HouseIcon className="size-7 md:size-10 text-primary" />
 					</div>
 					<Controller
 						name="placeType"

@@ -48,7 +48,7 @@ const Categories = () => {
 	};
 
 	return (
-		<div className="flex justify-center items-center my-8 lg:my-15">
+		<div className="flex justify-center flex-col items-center my-8 lg:my-15">
 			<motion.div
 				variants={popup_variant}
 				initial="hidden"

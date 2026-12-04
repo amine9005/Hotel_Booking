@@ -48,7 +48,7 @@ const SelectField = ({ item, field, fieldState, onSelectChange }: Props) => {
 				}
 				aria-invalid={fieldState.invalid}
 			>
-				<SelectTrigger className="w-45">
+				<SelectTrigger className="w-30 md:w-45">
 					<SelectValue placeholder={item.placeholder} />
 				</SelectTrigger>
 				<SelectContent>
@@ -83,7 +83,7 @@ export const SelectFieldNoLabel = ({
 				}
 				aria-invalid={fieldState.invalid}
 			>
-				<SelectTrigger className="w-45">
+				<SelectTrigger className="w-30 md:w-45">
 					<SelectValue placeholder={item.placeholder} />
 				</SelectTrigger>
 				<SelectContent>
