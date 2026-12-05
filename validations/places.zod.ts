@@ -9,8 +9,8 @@ import { z } from "zod";
 
 export const placeNameValidation = z.string().min(3, { message: "" });
 
-export const placeLngValidation = z.number().min(0, { message: "" });
-export const placeLatValidation = z.number().min(0, { message: "" });
+export const placeLngValidation = z.number({ message: "" }).nullable();
+export const placeLatValidation = z.number({ message: "" }).nullable();
 export const placeAddressValidation = z.string().min(3, { message: "" });
 
 export const placeTypeValidation = z.enum(propertyType, {
@@ -73,3 +73,13 @@ export const findPlaceSchema = z
 export type FindPlaceSchemaType = z.infer<typeof findPlaceSchema>;
 
 export type FindPlaceFormType = UseFormReturn<FindPlaceSchemaType>;
+
+export const addListingSchema = z.object({
+	lng: placeLngValidation,
+	lat: placeLatValidation,
+	placeAddress: placeAddressValidation,
+});
+
+export type AddListingSchemaType = z.infer<typeof addListingSchema>;
+
+export type AddListingFormType = UseFormReturn<AddListingSchemaType>;

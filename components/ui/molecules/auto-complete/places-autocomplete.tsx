@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 import { useGooglePlacesScript } from "@/hooks/imported/use-google-places-script";
 import { Input } from "@/components/ui/atoms/input/input";
 import { FieldValues } from "react-hook-form";
-import { boolean } from "zod";
+// import { boolean } from "zod";
 
 const DEFAULT_DEBOUNCE_MS = 300;
 
@@ -344,7 +344,7 @@ export function PlacesAutocomplete({
 					aria-expanded={open}
 					aria-controls={listboxId}
 					aria-autocomplete="list"
-					autoComplete="street-address"
+					autoComplete="off"
 					value={inputValue}
 					disabled={disabled || !hasApiKey}
 					placeholder={placeholder}

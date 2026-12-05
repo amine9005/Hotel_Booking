@@ -3,7 +3,7 @@ import { FieldValues } from "react-hook-form";
 import {
 	Field,
 	FieldError,
-	FieldLabel,
+	// FieldLabel,
 } from "@/components/ui/atoms/field/field";
 import {
 	PlacesAutocomplete,
@@ -32,7 +32,6 @@ interface PlacesAutoComplete extends Props {
 	onPlaceSelectFn: (place: SelectedPlace) => void;
 }
 export const GooglePlacesAutocompleteField = ({
-	item,
 	field,
 	fieldState,
 	onPlaceSelectFn,
