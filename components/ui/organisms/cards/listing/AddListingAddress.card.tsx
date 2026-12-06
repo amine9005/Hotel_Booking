@@ -34,7 +34,7 @@ const AddListingAddressCard = ({
 	loading,
 }: Props) => {
 	return (
-		<Card className="w-full sm:max-w-md">
+		<Card className="w-full sm:max-w-md md:min-w-lg lg:min-w-xl">
 			<CardHeader>
 				<CardTitle className="flex justify-center items-center">
 					<H2 size={"xl"}>{card.title}</H2>

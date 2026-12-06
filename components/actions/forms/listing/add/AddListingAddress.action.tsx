@@ -19,11 +19,11 @@ const AddListingAddressAction = ({ nextStep }: Props) => {
 	const form = useListingAddressForm();
 	const formName = "addListingAddress-Form";
 	const { handleSubmit } = form;
-	const { onSubmit } = useListingAddressSubmit(nextStep);
+	const { onSubmit, loading } = useListingAddressSubmit(nextStep);
 
 	return (
 		<AddListingAddressCard
-			loading={false}
+			loading={loading}
 			form={form}
 			card={card}
 			formName={formName}

@@ -78,6 +78,38 @@ export const addListingSchema = z.object({
 	lng: placeLngValidation,
 	lat: placeLatValidation,
 	placeAddress: placeAddressValidation,
+	placeType: z.enum(propertyType, {
+		message: "Place type must be one of the valid options",
+	}),
+
+	saleOrRent: z.string(),
+	sellingPrice: z.coerce.number<number>().int().min(0).nullable(),
+	rentPerMonth: z.coerce.number<number>().int().min(0).nullable(),
+
+	parking: z.number().nullable(),
+	lotSize: z.number().nullable(),
+
+	area: z.number().nullable(),
+	builtIn: z.date().nullable(),
+	description: z.string().nullable(),
+	bedNumber: z
+		.enum(bedNumberOptions, {
+			message: "Bed number must be one of the valid options",
+		})
+		.nullable(),
+	bathsNumber: z
+		.enum(bathsNumberOptions, {
+			message: "Bath number must be one of the valid options",
+		})
+		.nullable(),
+	furnishing: z
+		.enum(furnishingOptions, {
+			message: "Furnishing must be one of the valid options",
+		})
+		.nullable(),
+
+	amenities: z.array(z.string()).nullable(),
+	images: z.array(z.string()).nullable(),
 });
 
 export type AddListingSchemaType = z.infer<typeof addListingSchema>;

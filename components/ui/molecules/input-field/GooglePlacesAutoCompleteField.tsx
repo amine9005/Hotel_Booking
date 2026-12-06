@@ -30,11 +30,13 @@ interface Props {
 }
 interface PlacesAutoComplete extends Props {
 	onPlaceSelectFn: (place: SelectedPlace) => void;
+	onValueChangeFn: (place: string) => void;
 }
 export const GooglePlacesAutocompleteField = ({
 	field,
 	fieldState,
 	onPlaceSelectFn,
+	onValueChangeFn,
 }: PlacesAutoComplete) => {
 	return (
 		<Field className="w-full" data-invalid={fieldState.invalid}>
@@ -43,6 +45,7 @@ export const GooglePlacesAutocompleteField = ({
 				ariaInvalid={fieldState.invalid}
 				className="max-w-full w-full"
 				onPlaceSelect={(e) => onPlaceSelectFn(e)}
+				onValueChange={(e) => onValueChangeFn(e)}
 			/>
 			{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
 		</Field>
