@@ -13,9 +13,10 @@ import {
 	InteractiveStepperTrigger,
 	IStepperMethods,
 } from "@/components/ui/Effects/stepper/Stepper.atom";
-import AddListingAddressAction from "./AddListingAddress.action";
+import AddPropertyAddressAction from "@/components/actions/forms/listing/add//AddListingAddress.action";
+import AddRequiredPropertyDetailsAction from "@/components/actions/forms/listing/add//AddRequiredPropertyDetails.action";
 
-const ListingSteps = () => {
+const PropertySteps = () => {
 	const stepperRef = useRef<HTMLDivElement & IStepperMethods>(null);
 	// const { resetData } = useSetProjectDataInStore();
 
@@ -23,13 +24,13 @@ const ListingSteps = () => {
 	//   resetData();
 	// });
 
-	const addListingSteps = [
+	const addPropertySteps = [
 		{
 			title: "Property Location",
 			description: "",
 		},
 		{
-			title: "Property Details",
+			title: "Required Details",
 			description: "",
 		},
 		{
@@ -79,7 +80,7 @@ const ListingSteps = () => {
 		<div className="flex justify-center mt-4">
 			<div className="w-11/12 max-w-4xl">
 				<InteractiveStepper ref={stepperRef}>
-					{addListingSteps.map((value, index) => (
+					{addPropertySteps.map((value, index) => (
 						<InteractiveStepperItem
 							key={index}
 							ref={(el) => {
@@ -109,18 +110,18 @@ const ListingSteps = () => {
 						step={1}
 						className="flex justify-center items-center mt-10"
 					>
-						<AddListingAddressAction nextStep={nextStep} />
+						<AddPropertyAddressAction nextStep={nextStep} />
 					</InteractiveStepperContent>
 
-					{/* <InteractiveStepperContent
-            step={2}
-            className="flex justify-center items-center mt-10"
-          >
-            <AddProjectImagesAction
-              nextStep={nextStep}
-              previousStep={previousStep}
-            />
-          </InteractiveStepperContent> */}
+					<InteractiveStepperContent
+						step={2}
+						className="flex justify-center items-center mt-10"
+					>
+						<AddRequiredPropertyDetailsAction
+							nextStep={nextStep}
+							previousStep={previousStep}
+						/>
+					</InteractiveStepperContent>
 				</InteractiveStepper>
 
 				{/* <div className="mt-4 flex justify-between gap-2">
@@ -135,4 +136,4 @@ const ListingSteps = () => {
 	);
 };
 
-export default ListingSteps;
+export default PropertySteps;

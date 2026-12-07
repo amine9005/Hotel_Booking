@@ -3,11 +3,11 @@ import { FieldGroup } from "@/components/ui/atoms/field/field";
 import { Controller } from "react-hook-form";
 import { SyntheticEvent } from "react";
 import { GooglePlacesAutocompleteField } from "@/components/ui/molecules/input-field/GooglePlacesAutoCompleteField";
-import { AddListingFormType } from "@/validations/places.zod";
+import { AddPropertyAddressFormType } from "@/validations/places.zod";
 import { MapPin } from "lucide-react";
 
 interface Props {
-	form: AddListingFormType;
+	form: AddPropertyAddressFormType;
 	handle_submit: (formEvent: SyntheticEvent) => void;
 	formName: string;
 	loading: boolean;
@@ -21,7 +21,11 @@ const placeNameInputValues = {
 	autoComplete: "off",
 };
 
-const AddListingAddressContent = ({ form, formName, handle_submit }: Props) => {
+const AddPropertyAddressContent = ({
+	form,
+	formName,
+	handle_submit,
+}: Props) => {
 	return (
 		<form id={formName} onSubmit={handle_submit}>
 			<FieldGroup>
@@ -44,6 +48,7 @@ const AddListingAddressContent = ({ form, formName, handle_submit }: Props) => {
 									// 	Object.keys(form.getErrors()).length === 0 ? false : true,
 									// );
 								}}
+								inputValue={form.watch("placeAddress")}
 								onValueChangeFn={(e) => {
 									form.setValue("placeAddress", e);
 								}}
@@ -59,4 +64,4 @@ const AddListingAddressContent = ({ form, formName, handle_submit }: Props) => {
 	);
 };
 
-export default AddListingAddressContent;
+export default AddPropertyAddressContent;

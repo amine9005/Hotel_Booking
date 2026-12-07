@@ -3,6 +3,7 @@ import {
 	bedNumberOptions,
 	furnishingOptions,
 	propertyType,
+	sellOrRentOptions,
 } from "@/types/property.types";
 import { UseFormReturn } from "react-hook-form";
 import { z } from "zod";
@@ -74,7 +75,82 @@ export type FindPlaceSchemaType = z.infer<typeof findPlaceSchema>;
 
 export type FindPlaceFormType = UseFormReturn<FindPlaceSchemaType>;
 
-export const addListingSchema = z.object({
+export const listingPlaceType = z.enum(propertyType, {
+	message: "Place type must be one of the valid options",
+});
+
+export const listingSellOrRent = z.enum(sellOrRentOptions, {
+	message: "Place type must be one of the valid options",
+});
+export const listingSellingPrice = z.coerce
+	.number<number>()
+	.int()
+	.min(0)
+	.nullable();
+export const listingRentPerMonth = z.coerce
+	.number<number>()
+	.int()
+	.min(0)
+	.nullable();
+
+export const listingParking = z.number().nullable();
+export const listingLotSize = z.number().nullable();
+
+export const listingArea = z.number().nullable();
+export const listingBuiltIn = z.date().nullable();
+export const listingDescription = z.string().nullable();
+export const listingBedsNumber = z
+	.enum(bedNumberOptions, {
+		message: "Bed number must be one of the valid options",
+	})
+	.nullable();
+export const listingBathsNumber = z
+	.enum(bathsNumberOptions, {
+		message: "Bath number must be one of the valid options",
+	})
+	.nullable();
+export const listingFurnishing = z
+	.enum(furnishingOptions, {
+		message: "Furnishing must be one of the valid options",
+	})
+	.nullable();
+
+export const listingAmenities = z.array(z.string()).nullable();
+export const listingImages = z.array(z.string()).nullable();
+
+export const AddPropertyAddressSchema = z.object({
+	lng: placeLngValidation,
+	lat: placeLatValidation,
+	placeAddress: placeAddressValidation,
+});
+
+export type AddPropertyAddressSchemaType = z.infer<
+	typeof AddPropertyAddressSchema
+>;
+
+export type AddPropertyAddressFormType =
+	UseFormReturn<AddPropertyAddressSchemaType>;
+
+export const AddRequiredPropertyDetailsSchema = z.object({
+	sellOrRent: listingSellOrRent,
+	placeType: listingPlaceType,
+	sellingPrice: listingSellingPrice,
+	rentPerMonth: listingRentPerMonth,
+	area: listingArea,
+	bedsNumber: listingBedsNumber,
+	bathsNumber: listingBathsNumber,
+	furnishing: listingFurnishing,
+	description: listingDescription,
+});
+
+export type AddRequiredPropertyDetailsSchemaType = z.infer<
+	typeof AddRequiredPropertyDetailsSchema
+>;
+
+export type AddRequiredPropertyDetailsFormType =
+	UseFormReturn<AddRequiredPropertyDetailsSchemaType>;
+
+export const addPropertySchema = z.object({
 	lng: placeLngValidation,
 	lat: placeLatValidation,
 	placeAddress: placeAddressValidation,
@@ -82,7 +158,7 @@ export const addListingSchema = z.object({
 		message: "Place type must be one of the valid options",
 	}),
 
-	saleOrRent: z.string(),
+	sellOrRent: z.string(),
 	sellingPrice: z.coerce.number<number>().int().min(0).nullable(),
 	rentPerMonth: z.coerce.number<number>().int().min(0).nullable(),
 
@@ -92,7 +168,7 @@ export const addListingSchema = z.object({
 	area: z.number().nullable(),
 	builtIn: z.date().nullable(),
 	description: z.string().nullable(),
-	bedNumber: z
+	bedsNumber: z
 		.enum(bedNumberOptions, {
 			message: "Bed number must be one of the valid options",
 		})
@@ -112,6 +188,6 @@ export const addListingSchema = z.object({
 	images: z.array(z.string()).nullable(),
 });
 
-export type AddListingSchemaType = z.infer<typeof addListingSchema>;
+export type addPropertySchemaType = z.infer<typeof addPropertySchema>;
 
-export type AddListingFormType = UseFormReturn<AddListingSchemaType>;
+export type AddPropertyFormType = UseFormReturn<addPropertySchemaType>;

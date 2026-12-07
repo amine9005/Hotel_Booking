@@ -7,11 +7,11 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/atoms/card/card";
-import { FormEvent } from "react";
 import { H2 } from "@/components/ui/atoms/heading/heading2";
 import LoadingSubmitButton from "@/components/ui/molecules/loading-submit-button/loadingSubmitButton.molecule";
-import AddListingAddressContent from "./AddListingAddress.content";
-import { AddListingFormType } from "@/validations/places.zod";
+import { AddPropertyAddressFormType } from "@/validations/places.zod";
+import AddPropertyAddressContent from "@/components/ui/organisms/cards/listing/AddPropertyAddress.content";
+import { SyntheticEvent } from "react";
 // import SocialLoginsOrganism from "@/components/ui/organisms/social-logins/SocialLogins.organism";
 interface Card {
 	title?: React.ReactNode;
@@ -19,14 +19,14 @@ interface Card {
 }
 
 interface Props {
-	form: AddListingFormType;
+	form: AddPropertyAddressFormType;
 	card: Card;
 	formName: string;
 	loading: boolean;
-	handle_submit: (formEvent: FormEvent) => void;
+	handle_submit: (formEvent: SyntheticEvent) => void;
 }
 
-const AddListingAddressCard = ({
+const AddPropertyAddressCard = ({
 	form,
 	card,
 	formName,
@@ -34,7 +34,7 @@ const AddListingAddressCard = ({
 	loading,
 }: Props) => {
 	return (
-		<Card className="w-full sm:max-w-md md:min-w-lg lg:min-w-xl">
+		<Card className="w-full sm:max-w-md">
 			<CardHeader>
 				<CardTitle className="flex justify-center items-center">
 					<H2 size={"xl"}>{card.title}</H2>
@@ -42,7 +42,7 @@ const AddListingAddressCard = ({
 				<CardDescription>{card.description}</CardDescription>
 			</CardHeader>
 			<CardContent>
-				<AddListingAddressContent
+				<AddPropertyAddressContent
 					form={form}
 					formName={formName}
 					handle_submit={handle_submit}
@@ -64,4 +64,4 @@ const AddListingAddressCard = ({
 	);
 };
 
-export default AddListingAddressCard;
+export default AddPropertyAddressCard;

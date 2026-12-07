@@ -1,3 +1,59 @@
+export const listingPropertyTypeValues = [
+	"Select Option",
+	"Flat/Apartment",
+	"Villa/House",
+	"Penthouse",
+	"Commercial",
+];
+
+export const listingSellOrRentValues = [
+	"Select Option",
+	"Rent",
+	"Sale",
+	"Rent/Sale",
+];
+
+export const listingBedNumberOptionsValues = [
+	"Select Option",
+	"1 Bed",
+	"2 Beds",
+	"3 Beds",
+	"4 beds",
+	"5+ beds",
+];
+
+export const listingBathsNumberOptionsValues = [
+	"Select Option",
+	"1 Bath",
+	"2 Baths",
+	"3 Baths",
+	"4 baths",
+	"5+ Baths",
+];
+
+export const listingFurnishingOptionsValues = [
+	"Select Option",
+	"Furnished",
+	"Semi-Furnished",
+	"Unfurnished",
+];
+
+export const listingParkingOptionsValues = [
+	"Select Option",
+	"1 Parking Spot",
+	"2 Parking Spots",
+	"3 Parking Spots",
+	"4 Parking Spots",
+	"5+ Parking Spots",
+];
+
+export const sellOrRentOptions = [
+	"All Properties",
+	"Rent",
+	"Sale",
+	"Rent/Sale",
+];
+
 export const propertyType = [
 	"All Properties",
 	"Flat/Apartment",

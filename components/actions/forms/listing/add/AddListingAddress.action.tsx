@@ -1,14 +1,14 @@
 "use client";
+import AddPropertyAddressCard from "@/components/ui/organisms/cards/listing/AddPropertyAddress.card";
+import { usePropertyAddressForm } from "@/hooks/forms/usePropertyForm.hook";
+import { usePropertyAddressSubmit } from "@/hooks/submit/usePropertySubmit.hook";
 import { useParams } from "next/navigation";
-import AddListingAddressCard from "@/components/ui/organisms/cards/listing/AddListingAddress.card";
-import { useListingAddressForm } from "@/hooks/forms/useListingForm.hook";
-import { useListingAddressSubmit } from "@/hooks/submit/useListingSubmit.hook";
 
 interface Props {
 	nextStep: () => void;
 }
 
-const AddListingAddressAction = ({ nextStep }: Props) => {
+const AddPropertyAddressAction = ({ nextStep }: Props) => {
 	const params = useParams();
 
 	const card = {
@@ -16,13 +16,13 @@ const AddListingAddressAction = ({ nextStep }: Props) => {
 		description: "",
 	};
 
-	const form = useListingAddressForm();
-	const formName = "addListingAddress-Form";
+	const form = usePropertyAddressForm();
+	const formName = "addPropertyAddress-Form";
 	const { handleSubmit } = form;
-	const { onSubmit, loading } = useListingAddressSubmit(nextStep);
+	const { onSubmit, loading } = usePropertyAddressSubmit(nextStep);
 
 	return (
-		<AddListingAddressCard
+		<AddPropertyAddressCard
 			loading={loading}
 			form={form}
 			card={card}
@@ -32,4 +32,4 @@ const AddListingAddressAction = ({ nextStep }: Props) => {
 	);
 };
 
-export default AddListingAddressAction;
+export default AddPropertyAddressAction;

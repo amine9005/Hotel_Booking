@@ -118,7 +118,7 @@ const ViewPropertyAction = () => {
 			>
 				<div className=" grid  grid-cols-5 items-center">
 					<div className="bg-primary h-50 md:h-45 col-span-2 flex flex-col w-full md:p-6 p-4 rounded-bl-4xl rounded-tl-4xl space-y-3">
-						<span className="font-semibold">Listing Price </span>
+						<span className="font-semibold">Property Price </span>
 						<H2 className="text-2xl md:text-5xl font-semibold">100,000 TND</H2>
 						<span className="font-semibold text-center md:text-start text-green-600">
 							Available For Sale

@@ -14,7 +14,7 @@ const LeftSideHero = () => {
 			<BlurFade delay={0.2} onlyOnce={false} inView className="w-full">
 				<P className="text-md md:text-xl lg:text-2xl">
 					Experience The Most Advanced Real Estate Search Platform, Discover
-					Verified Listing, Connect With Trusted Agents, And Find Places You
+					Verified Property, Connect With Trusted Agents, And Find Places You
 					Love.
 				</P>
 			</BlurFade>

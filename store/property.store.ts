@@ -3,7 +3,7 @@ import { create } from "zustand";
 type propertyState = {
 	// placeName: string | null;
 	placeType: string | null;
-	saleOrRent: string | null;
+	sellOrRent: string | null;
 	parking: number | null;
 	lotSize: number | null;
 	sellingPrice: number | null;
@@ -13,7 +13,7 @@ type propertyState = {
 	lng: number | null | undefined;
 	placeAddress: string | null;
 	description: string | null;
-	bedNumber: string | null;
+	bedsNumber: string | null;
 	bathsNumber: string | null;
 	furnishing: string | null;
 	amenities: string[] | null;
@@ -30,10 +30,11 @@ type propertyState = {
 	setRentPerMonth: (value: number | null) => void;
 	setPlaceAddress: (name: string | null) => void;
 	setBuiltIn: (name: Date | null) => void;
-	setSaleOrRent: (value: string | null) => void;
+	setsellOrRent: (value: string | null) => void;
 	setDescription: (value: string | null) => void;
 	setPlaceType: (name: string | null) => void;
-	setBedNumber: (name: string | null) => void;
+	setBedsNumber: (name: string | null) => void;
+	setBathsNumber: (name: string | null) => void;
 	setFurnishing: (name: string | null) => void;
 	setAmenities: (amenities: string[] | null) => void;
 };
@@ -41,7 +42,7 @@ type propertyState = {
 export const usePropertyStore = create<propertyState>((set) => ({
 	// placeName: "",
 	placeType: "",
-	saleOrRent: "",
+	sellOrRent: "",
 	description: "",
 	amenities: null,
 	images: null,
@@ -54,11 +55,11 @@ export const usePropertyStore = create<propertyState>((set) => ({
 	lat: null,
 	lng: null,
 	placeAddress: "",
-	bedNumber: null,
+	bedsNumber: null,
 	bathsNumber: null,
 	furnishing: null,
 	// setPlaceName: (placeName) => set({ placeName }),
-	setSaleOrRent: (saleOrRent) => set({ saleOrRent }),
+	setsellOrRent: (sellOrRent) => set({ sellOrRent }),
 	setAmenities: (amenities) => set({ amenities }),
 	setDescription: (description) => set({ description }),
 	setImages: (images) => set({ images }),
@@ -72,6 +73,7 @@ export const usePropertyStore = create<propertyState>((set) => ({
 	setLng: (lng) => set({ lng }),
 	setPlaceAddress: (placeAddress) => set({ placeAddress }),
 	setPlaceType: (placeType) => set({ placeType }),
-	setBedNumber: (bedNumber) => set({ bedNumber }),
+	setBedsNumber: (bedsNumber) => set({ bedsNumber }),
+	setBathsNumber: (bathsNumber) => set({ bathsNumber }),
 	setFurnishing: (furnishing) => set({ furnishing }),
 }));

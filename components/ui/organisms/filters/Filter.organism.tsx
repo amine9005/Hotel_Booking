@@ -71,8 +71,12 @@ const AdvancedFindPropertyOrganism = ({
 							<GooglePlacesAutocompleteField
 								onPlaceSelectFn={(e) => {
 									form.setValue("placeAddress", e.address);
-									form.setValue("lng", e.lng!);
-									form.setValue("lat", e.lat!);
+									form.setValue("lng", e.lng ? e.lng : null);
+									form.setValue("lat", e.lat ? e.lat : null);
+								}}
+								inputValue={form.watch("placeAddress")}
+								onValueChangeFn={(e) => {
+									form.setValue("placeAddress", e);
 								}}
 								field={field}
 								fieldState={fieldState}
