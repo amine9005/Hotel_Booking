@@ -9,8 +9,8 @@ export const listingPropertyTypeValues = [
 export const listingSellOrRentValues = [
 	"Select Option",
 	"Rent",
-	"Sale",
-	"Rent/Sale",
+	"Sell",
+	"Rent/Sell",
 ];
 
 export const listingBedNumberOptionsValues = [
@@ -50,8 +50,8 @@ export const listingParkingOptionsValues = [
 export const sellOrRentOptions = [
 	"All Properties",
 	"Rent",
-	"Sale",
-	"Rent/Sale",
+	"Sell",
+	"Rent/Sell",
 ];
 
 export const propertyType = [

@@ -86,19 +86,26 @@ export const listingSellingPrice = z.coerce
 	.number<number>()
 	.int()
 	.min(0)
-	.nullable();
+	.nullable()
+	.optional();
 export const listingRentPerMonth = z.coerce
 	.number<number>()
 	.int()
 	.min(0)
-	.nullable();
+	.nullable()
+	.optional();
 
 export const listingParking = z.number().nullable();
 export const listingLotSize = z.number().nullable();
 
-export const listingArea = z.number().nullable();
+export const listingArea = z.coerce.number<number>().int().min(0);
 export const listingBuiltIn = z.date().nullable();
-export const listingDescription = z.string().nullable();
+export const listingDescription = z
+	.string()
+	.max(1000, {
+		message: "Description Is Too Long!, The Maximum Is 1000 Characters",
+	})
+	.nullable();
 export const listingBedsNumber = z
 	.enum(bedNumberOptions, {
 		message: "Bed number must be one of the valid options",
@@ -164,10 +171,14 @@ export const addPropertySchema = z.object({
 
 	parking: z.number().nullable(),
 	lotSize: z.number().nullable(),
-
 	area: z.number().nullable(),
 	builtIn: z.date().nullable(),
-	description: z.string().nullable(),
+	description: z
+		.string()
+		.max(1000, {
+			message: "Description Is Too Long!, The Maximum Is 1000 Characters",
+		})
+		.nullable(),
 	bedsNumber: z
 		.enum(bedNumberOptions, {
 			message: "Bed number must be one of the valid options",

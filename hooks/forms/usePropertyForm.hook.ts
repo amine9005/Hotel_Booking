@@ -11,7 +11,7 @@ import { useForm } from "react-hook-form";
 export const usePropertyAddressForm = () => {
 	// const placeName = usePropertyStore((state) => state.placeName);
 	const placeAddress = usePropertyStore((state) => state.placeAddress);
-	console.log("Address: ", placeAddress);
+	// console.log("Address: ", placeAddress);
 	const lat = usePropertyStore((state) => state.lat);
 	const lng = usePropertyStore((state) => state.lng);
 	const form = useForm<AddPropertyAddressSchemaType>({

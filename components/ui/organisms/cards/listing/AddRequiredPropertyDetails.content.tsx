@@ -11,6 +11,8 @@ import {
 	listingSellOrRentValues,
 } from "@/types/property.types";
 import NativeSelectField from "@/components/ui/atoms/native-select-field/NativeSelectField.atom";
+import InputField from "@/components/ui/molecules/input-field/InputField.molecule";
+import TextareaField from "@/components/ui/molecules/textarea-field/TextareaField.molecule";
 
 interface Props {
 	form: AddRequiredPropertyDetailsFormType;
@@ -62,81 +64,170 @@ const AddRequiredPropertyDetailsContent = ({
 		placeholder: "Select Option",
 		form: form,
 	};
+
+	const rentPerMonthInputValues = {
+		name: "rentPerMonth",
+		labelTitle: "Rent Per Month",
+		type: "number",
+		placeholder: "Cost To Rent The Property For A Month",
+		autoComplete: "off",
+	};
+
+	const sellingPriceInputValues = {
+		name: "sellingPrice",
+		labelTitle: "Selling Price",
+		type: "number",
+		placeholder: "For How Much Are You Selling ?",
+		autoComplete: "off",
+	};
+
+	const areaInputValues = {
+		name: "area",
+		labelTitle: "Property Area In Square Meter",
+		type: "number",
+		placeholder: "1500",
+		autoComplete: "off",
+	};
+
+	const descriptionInputValues = {
+		name: "description",
+		labelTitle: "Description",
+		placeholder: "The Property is...",
+		autoComplete: "off",
+		charLimits: 1000,
+	};
+
 	return (
 		<form className="w-full" id={formName} onSubmit={handle_submit}>
 			<FieldGroup className="w-full">
-				<div className="w-full h-full grid grid-cols-1 lg:grid-cols-2 gap-4">
-					<Controller
-						name="sellOrRent"
-						control={form.control}
-						render={({ field, fieldState }) => (
-							<NativeSelectField
-								field={field}
-								fieldState={fieldState}
-								item={sellOrRentInputValues}
-								onSelectChange={(e) => {
-									form.setValue("placeType", e);
-								}}
+				<div className="w-full justify-center items-center flex-col space-y-6">
+					<div className="w-full h-full grid grid-cols-1 lg:grid-cols-2 gap-4">
+						<Controller
+							name="sellOrRent"
+							control={form.control}
+							render={({ field, fieldState }) => (
+								<NativeSelectField
+									field={field}
+									fieldState={fieldState}
+									item={sellOrRentInputValues}
+									onSelectChange={(e) => {
+										form.setValue("sellOrRent", e);
+										console.log("selling or renting: ", e);
+									}}
+								/>
+							)}
+						/>
+
+						{(form.watch("sellOrRent") === "Rent" ||
+							form.watch("sellOrRent") === "Rent/Sell") && (
+							<Controller
+								name="rentPerMonth"
+								control={form?.control}
+								render={({ field, fieldState }) => (
+									<InputField
+										field={field}
+										fieldState={fieldState}
+										item={rentPerMonthInputValues}
+									/>
+								)}
 							/>
 						)}
-					/>
 
-					<Controller
-						name="placeType"
-						control={form.control}
-						render={({ field, fieldState }) => (
-							<NativeSelectField
-								field={field}
-								fieldState={fieldState}
-								item={propertiesTypeInputValues}
-								onSelectChange={(e) => {
-									form.setValue("placeType", e);
-								}}
+						{(form.watch("sellOrRent") === "Sell" ||
+							form.watch("sellOrRent") === "Rent/Sell") && (
+							<Controller
+								name="sellingPrice"
+								control={form?.control}
+								render={({ field, fieldState }) => (
+									<InputField
+										field={field}
+										fieldState={fieldState}
+										item={sellingPriceInputValues}
+									/>
+								)}
 							/>
 						)}
-					/>
 
-					<Controller
-						name="bedsNumber"
-						control={form.control}
-						render={({ field, fieldState }) => (
-							<NativeSelectField
-								field={field}
-								fieldState={fieldState}
-								item={bedsNumberInputValues}
-								onSelectChange={(e) => {
-									form.setValue("bedsNumber", e);
-								}}
-							/>
-						)}
-					/>
+						<Controller
+							name="area"
+							control={form?.control}
+							render={({ field, fieldState }) => (
+								<InputField
+									field={field}
+									fieldState={fieldState}
+									item={areaInputValues}
+								/>
+							)}
+						/>
 
+						<Controller
+							name="placeType"
+							control={form.control}
+							render={({ field, fieldState }) => (
+								<NativeSelectField
+									field={field}
+									fieldState={fieldState}
+									item={propertiesTypeInputValues}
+									onSelectChange={(e) => {
+										form.setValue("placeType", e);
+									}}
+								/>
+							)}
+						/>
+
+						<Controller
+							name="bedsNumber"
+							control={form.control}
+							render={({ field, fieldState }) => (
+								<NativeSelectField
+									field={field}
+									fieldState={fieldState}
+									item={bedsNumberInputValues}
+									onSelectChange={(e) => {
+										form.setValue("bedsNumber", e);
+									}}
+								/>
+							)}
+						/>
+
+						<Controller
+							name="bathsNumber"
+							control={form?.control}
+							render={({ field, fieldState }) => (
+								<NativeSelectField
+									field={field}
+									fieldState={fieldState}
+									item={bathsNumberInputValues}
+									onSelectChange={(e) => {
+										form.setValue("bathsNumber", e);
+									}}
+								/>
+							)}
+						/>
+
+						<Controller
+							name="furnishing"
+							control={form?.control}
+							render={({ field, fieldState }) => (
+								<NativeSelectField
+									field={field}
+									fieldState={fieldState}
+									item={furnishingInputValues}
+									onSelectChange={(e) => {
+										form.setValue("furnishing", e);
+									}}
+								/>
+							)}
+						/>
+					</div>
 					<Controller
-						name="bathsNumber"
+						name="description"
 						control={form?.control}
 						render={({ field, fieldState }) => (
-							<NativeSelectField
+							<TextareaField
 								field={field}
 								fieldState={fieldState}
-								item={bathsNumberInputValues}
-								onSelectChange={(e) => {
-									form.setValue("bathsNumber", e);
-								}}
-							/>
-						)}
-					/>
-
-					<Controller
-						name="furnishing"
-						control={form?.control}
-						render={({ field, fieldState }) => (
-							<NativeSelectField
-								field={field}
-								fieldState={fieldState}
-								item={furnishingInputValues}
-								onSelectChange={(e) => {
-									form.setValue("furnishing", e);
-								}}
+								item={descriptionInputValues}
 							/>
 						)}
 					/>
