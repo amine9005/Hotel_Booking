@@ -96,7 +96,6 @@ export const listingRentPerMonth = z.coerce
 	.optional();
 
 export const listingParking = z.number().nullable();
-export const listingLotSize = z.number().nullable();
 
 export const listingArea = z.coerce.number<number>().int().min(0);
 export const listingBuiltIn = z.date().nullable();
@@ -157,6 +156,19 @@ export type AddRequiredPropertyDetailsSchemaType = z.infer<
 export type AddRequiredPropertyDetailsFormType =
 	UseFormReturn<AddRequiredPropertyDetailsSchemaType>;
 
+export const AddAdditionalPropertyDetailsSchema = z.object({
+	parking: listingParking,
+	builtIn: listingBuiltIn,
+	amenities: listingAmenities,
+});
+
+export type AddAdditionalPropertyDetailsSchemaType = z.infer<
+	typeof AddAdditionalPropertyDetailsSchema
+>;
+
+export type AddAdditionalPropertyDetailsFormType =
+	UseFormReturn<AddAdditionalPropertyDetailsSchemaType>;
+
 export const addPropertySchema = z.object({
 	lng: placeLngValidation,
 	lat: placeLatValidation,
@@ -170,7 +182,6 @@ export const addPropertySchema = z.object({
 	rentPerMonth: z.coerce.number<number>().int().min(0).nullable(),
 
 	parking: z.number().nullable(),
-	lotSize: z.number().nullable(),
 	area: z.number().nullable(),
 	builtIn: z.date().nullable(),
 	description: z

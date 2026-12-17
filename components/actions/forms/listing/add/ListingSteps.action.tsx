@@ -122,6 +122,16 @@ const PropertySteps = () => {
 							previousStep={previousStep}
 						/>
 					</InteractiveStepperContent>
+
+					<InteractiveStepperContent
+						step={3}
+						className="flex justify-center items-center mt-10"
+					>
+						<AddRequiredPropertyDetailsAction
+							nextStep={nextStep}
+							previousStep={previousStep}
+						/>
+					</InteractiveStepperContent>
 				</InteractiveStepper>
 
 				{/* <div className="mt-4 flex justify-between gap-2">

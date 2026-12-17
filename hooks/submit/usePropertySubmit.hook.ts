@@ -41,7 +41,7 @@ export function usePropertyAddressSubmit(nextStep: () => void) {
 export function useRequiredPropertyDetailsSubmit(nextStep: () => void) {
 	// const setPlaceName = usePropertyStore((state) => state.setPlaceName);
 	const setPlaceType = usePropertyStore((state) => state.setPlaceType);
-	const setsellOrRent = usePropertyStore((state) => state.setsellOrRent);
+	const setSellOrRent = usePropertyStore((state) => state.setSellOrRent);
 	const setSellingPrice = usePropertyStore((state) => state.setSellingPrice);
 	const setRentPerMonth = usePropertyStore((state) => state.setRentPerMonth);
 	const setArea = usePropertyStore((state) => state.setArea);
@@ -55,9 +55,9 @@ export function useRequiredPropertyDetailsSubmit(nextStep: () => void) {
 				// setPlaceName(data.placeName);
 				console.log("data ", data);
 				setPlaceType(data.placeType);
-				setsellOrRent(data.sellOrRent);
-				setSellingPrice(data.sellingPrice);
-				setRentPerMonth(data.rentPerMonth);
+				setSellOrRent(data.sellOrRent);
+				setSellingPrice(data.sellingPrice!);
+				setRentPerMonth(data.rentPerMonth!);
 				setArea(data.area);
 				setBedsNumber(data.bedsNumber);
 				setBathsNumber(data.bathsNumber);
@@ -75,7 +75,7 @@ export function useRequiredPropertyDetailsSubmit(nextStep: () => void) {
 				setFurnishing,
 				setPlaceType,
 				setRentPerMonth,
-				setsellOrRent,
+				setSellOrRent,
 				setSellingPrice,
 			],
 		);
