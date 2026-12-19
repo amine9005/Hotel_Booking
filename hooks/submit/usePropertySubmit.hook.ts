@@ -1,5 +1,6 @@
 import { usePropertyStore } from "@/store/property.store";
 import {
+	AddListingImagesSchemaType,
 	AddPropertyAddressSchemaType,
 	AddRequiredPropertyDetailsSchemaType,
 } from "@/validations/places.zod";
@@ -36,6 +37,20 @@ export function usePropertyAddressSubmit(nextStep: () => void) {
 		],
 	);
 	return { onSubmit, loading };
+}
+
+export function usePropertyImagesSubmit(nextStep: () => void) {
+	const setImages = usePropertyStore((state) => state.setImages);
+	const onSubmit: SubmitHandler<AddListingImagesSchemaType> = useCallback(
+		async (data) => {
+			setImages(data.images);
+			nextStep();
+		},
+
+		[nextStep, setImages],
+	);
+
+	return { onSubmit };
 }
 
 export function useRequiredPropertyDetailsSubmit(nextStep: () => void) {

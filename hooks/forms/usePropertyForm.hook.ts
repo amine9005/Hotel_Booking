@@ -1,9 +1,11 @@
 import { usePropertyStore } from "@/store/property.store";
 import {
+	AddListingImagesSchemaType,
 	AddPropertyAddressSchema,
 	AddPropertyAddressSchemaType,
 	AddRequiredPropertyDetailsSchema,
 	AddRequiredPropertyDetailsSchemaType,
+	listingImagesSchema,
 } from "@/validations/places.zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -50,6 +52,18 @@ export const useRequiredPropertyDetailsForm = () => {
 			furnishing: furnishing ? furnishing : undefined,
 			description: description ? description : undefined,
 			area: area ? area : undefined,
+		},
+	});
+
+	return form;
+};
+
+export const useProjectImagesForm = () => {
+	const propertyImages = usePropertyStore((state) => state.images);
+	const form = useForm<AddListingImagesSchemaType>({
+		resolver: zodResolver(listingImagesSchema),
+		defaultValues: {
+			images: propertyImages ? propertyImages : [],
 		},
 	});
 

@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/Effects/stepper/Stepper.atom";
 import AddPropertyAddressAction from "@/components/actions/forms/listing/add//AddListingAddress.action";
 import AddRequiredPropertyDetailsAction from "@/components/actions/forms/listing/add//AddRequiredPropertyDetails.action";
+import AddPropertyImagesAction from "./AddPropertyImages.action";
 
 const PropertySteps = () => {
 	const stepperRef = useRef<HTMLDivElement & IStepperMethods>(null);
@@ -31,6 +32,10 @@ const PropertySteps = () => {
 		},
 		{
 			title: "Required Details",
+			description: "",
+		},
+		{
+			title: "Property Images",
 			description: "",
 		},
 		{
@@ -118,6 +123,16 @@ const PropertySteps = () => {
 						className="flex justify-center items-center mt-10"
 					>
 						<AddRequiredPropertyDetailsAction
+							nextStep={nextStep}
+							previousStep={previousStep}
+						/>
+					</InteractiveStepperContent>
+
+					<InteractiveStepperContent
+						step={3}
+						className="flex justify-center items-center mt-10"
+					>
+						<AddPropertyImagesAction
 							nextStep={nextStep}
 							previousStep={previousStep}
 						/>

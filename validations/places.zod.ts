@@ -124,6 +124,15 @@ export const listingFurnishing = z
 export const listingAmenities = z.array(z.string()).nullable();
 export const listingImages = z.array(z.string()).nullable();
 
+export const listingImagesSchema = z.object({
+	images: listingImages,
+});
+
+export type AddListingImagesSchemaType = z.infer<typeof listingImagesSchema>;
+
+export type AddListingImagesFormType =
+	UseFormReturn<AddListingImagesSchemaType>;
+
 export const AddPropertyAddressSchema = z.object({
 	lng: placeLngValidation,
 	lat: placeLatValidation,
